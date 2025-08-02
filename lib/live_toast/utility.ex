@@ -55,7 +55,9 @@ defmodule LiveToast.Utility do
   end
 
   def show(js \\ %JS{}, selector) do
-    JS.show(js,
+    js
+    |> JS.remove_attribute("hidden", to: selector)
+    |> JS.show(
       to: selector,
       display: "flex",
       transition:
@@ -65,13 +67,15 @@ defmodule LiveToast.Utility do
   end
 
   def hide(js \\ %JS{}, selector) do
-    JS.hide(js,
+    js
+    |> JS.hide(
       to: selector,
       time: 200,
       transition:
         {"transition-all transform ease-in duration-200", "opacity-100 translate-y-0 sm:scale-100",
          "opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"}
     )
+    |> JS.set_attribute({"hidden", ""}, to: selector)
   end
 
   def translate(message) do

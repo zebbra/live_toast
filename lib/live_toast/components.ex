@@ -159,10 +159,8 @@ defmodule LiveToast.Components do
       title={Utility.translate("We can't find the internet")}
       delay={@client_error_delay}
       phx-update="ignore"
-      phx-disconnected={Utility.show_error(".phx-client-error #client-error")}
-      phx-connected={Utility.hide_error("#client-error")}
-      data-disconnected={Utility.show(".phx-client-error #client-error")}
-      data-connected={Utility.hide("#client-error")}
+      phx-disconnected={Utility.show(".phx-client-error #client-error")}
+      phx-connected={Utility.hide("#client-error")}
       hidden
     >
       {Utility.translate("Attempting to reconnect")}
@@ -177,10 +175,8 @@ defmodule LiveToast.Components do
       kind={:error}
       title={Utility.translate("Something went wrong!")}
       phx-update="ignore"
-      phx-disconnected={Utility.show_error(".phx-server-error #server-error")}
-      phx-connected={Utility.hide_error("#server-error")}
-      data-disconnected={Utility.show(".phx-server-error #server-error")}
-      data-connected={Utility.hide("#server-error")}
+      phx-disconnected={Utility.show(".phx-server-error #server-error")}
+      phx-connected={Utility.hide("#server-error")}
       delay={@client_error_delay}
       hidden
     >
